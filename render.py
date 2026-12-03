@@ -383,14 +383,15 @@ d.text((tx + 8, 576), "THE DAY IN UTC", font=font(SANS_B, 13), fill=TEAL_D)
 timeline = [
     ("01:15", "Riyadh debris reports filed"),
     ("04:49", "Seoul court makes term final"),
+    ("06:33", "Mauritania toll put at 224"),
     ("08:24", "Kyiv strikes toll reported"),
     ("09:38", "Europa Clipper Earth swingby"),
 ]
-ty = 592
+ty = 590
 for t, s in timeline:
-    d.text((tx + 8, ty), t, font=font(SANS_B, 12), fill=RED)
-    d.text((tx + 52, ty), s, font=font(SANS, 12), fill=INK)
-    ty += 12
+    d.text((tx + 8, ty), t, font=font(SANS_B, 11), fill=RED)
+    d.text((tx + 50, ty), s, font=font(SANS, 11), fill=INK)
+    ty += 10
 
 d.rectangle([tx, 650, 1010, 722], fill=CARD_BG, outline=INK, width=1)
 d.text((tx + 8, 654), "DATE CHECK — WRONG DAY, LEFT OUT", font=font(SANS_B, 12), fill=RED)
@@ -409,51 +410,55 @@ for s, dt in checks:
 
 # ---------- briefs ----------
 d.text((14, 728), "ALSO ON THURSDAY — 37 MORE STORIES, EACH DATED", font=font(SANS_B, 15), fill=TEAL_D)
+lab_note = "letter before source = label: O official · R reported · ! claim"
+d.text((1010 - d.textlength(lab_note, font=font(SANS, 10)), 732), lab_note, font=font(SANS, 10), fill=GREY)
 d.rectangle([14, 748, 1010, 750], fill=INK)
 # Every brief carries its source publication date (UTC) beside the
-# country code, so all fifty stories on the page are dated.
+# country code and a verification label letter before the source,
+# so all fifty stories on the page are dated, sourced, and labelled.
 briefs = [
-    ("US", "3 Dec", "Pentagon: Britain to lead High North", "Pollar"),
-    ("LB", "2 Dec", "Hezbollah warns of civil strife", "The National"),
-    ("AU", "3 Dec", "ASIO warns of copycat attack risk", "ABC"),
-    ("PH", "2 Dec", "Duterte due at Senate trial 4 Dec", "PhilStar"),
-    ("JP", "3 Dec", "Hypersonic glider set for Hokkaido", "Wire"),
-    ("VN", "2 Dec", "Australian held over guns in luggage", "ABC"),
-    ("AU", "2 Dec", "M5.3 quake at Mackay; no tsunami", "NewsWire"),
-    ("MX", "2 Dec", "Tijuana floods; 200+ evacuated", "Straits Times"),
-    ("CU", "3 Dec", "Cubans comb beaches for ship goods", "NPR"),
-    ("AR", "2 Dec", "BHP approves $8.7bn copper project", "Moneyweb"),
-    ("US", "2 Dec", "Court hears AR-15 ban arguments", "Fox News"),
-    ("US", "2 Dec", "Maine Title IX ruling for trans girls", "Al Jazeera"),
-    ("KR", "2 Dec", "Bill to raise retirement age to 65", "SBS"),
-    ("SS", "3 Dec", "Five parties reject 2027 poll fees", "Africanews"),
-    ("CF", "2 Dec", "Fire hurts US deportees in facility", "Reuters"),
-    ("ES", "3 Dec", "Spain bars outdoor poultry, 1,000 towns", "Pollar"),
-    ("EU", "3 Dec", "Car papers allowed on phones", "Wire"),
-    ("KP", "3 Dec", "UNESCO lists taekwondo heritage", "Yonhap"),
-    ("LB", "2 Dec", "UN: Israel war crimes in Lebanon", "Middle East Eye"),
-    ("IR", "30 Nov", "Iran used Starlink in attacks: US", "Washington Post"),
-    ("EE", "1 Dec", "Estonia shuts Russia border", "AP"),
-    ("IN", "2 Dec", "Delimitation bills pass 363–166", "India Today"),
-    ("MM", "30 Nov", "Bus crash kills at least 24", "RTÉ"),
-    ("PS", "1 Dec", "MSF: two staff killed in strike", "America Mornings"),
-    ("PS", "2 Dec", "Settlers set fire to two churches", "Catholic Review"),
-    ("UA", "2 Dec", "Bus station strike kills 6, hurts 12", "NBC News"),
-    ("PG", "2 Dec", "PNG rejects Bougainville split", "Kuwait Times"),
-    ("CD", "30 Nov", "DR Congo halts cobalt exports", "Dallas Express"),
-    ("US", "2 Dec", "Epstein files bill goes to Trump", "The Hill"),
-    ("US", "2 Dec", "Storm threatens Southern California", "News On AIR"),
-    ("UG", "2 Dec", "Singer Jose Chameleone dies at 47", "Semafor"),
-    ("GB", "2 Dec", "Michael Caine dies at 93", "BBC"),
-    ("AU", "2 Dec", "England seal T20I series 3–2", "Mid-Day"),
-    ("AU", "2 Dec", "GDP slows to 1.9%, misses forecast", "AFR"),
-    ("US", "2 Dec", "Rubio: Russia's war may spread", "CBS News"),
-    ("ZA", "2 Dec", "122 bodies found; police probe", "BBC"),
-    ("IN", "2 Dec", "Gukesh faces must-win Game 8", "India Today"),
+    ("US", "3 Dec", "O", "Pentagon: Britain to lead High North", "Pollar"),
+    ("LB", "2 Dec", "!", "Hezbollah warns of civil strife", "The National"),
+    ("AU", "3 Dec", "O", "ASIO warns of copycat attack risk", "ABC"),
+    ("PH", "2 Dec", "R", "Duterte due at Senate trial 4 Dec", "PhilStar"),
+    ("JP", "3 Dec", "R", "Hypersonic glider set for Hokkaido", "Wire"),
+    ("VN", "2 Dec", "R", "Australian held over guns in luggage", "ABC"),
+    ("AU", "2 Dec", "R", "M5.3 quake at Mackay; no tsunami", "NewsWire"),
+    ("MX", "2 Dec", "R", "Tijuana floods; 200+ evacuated", "Straits Times"),
+    ("CU", "3 Dec", "R", "Cubans comb beaches for ship goods", "NPR"),
+    ("AR", "2 Dec", "O", "BHP approves $8.7bn copper project", "Moneyweb"),
+    ("US", "2 Dec", "R", "Court hears AR-15 ban arguments", "Fox News"),
+    ("US", "2 Dec", "O", "Maine Title IX ruling for trans girls", "Al Jazeera"),
+    ("KR", "2 Dec", "R", "Bill to raise retirement age to 65", "SBS"),
+    ("SS", "3 Dec", "R", "Five parties reject 2027 poll fees", "Africanews"),
+    ("CF", "2 Dec", "R", "Fire hurts US deportees in facility", "Reuters"),
+    ("ES", "3 Dec", "O", "Spain bars outdoor poultry, 1,000 towns", "Pollar"),
+    ("EU", "3 Dec", "O", "Car papers allowed on phones", "Wire"),
+    ("KP", "3 Dec", "O", "UNESCO lists taekwondo heritage", "Yonhap"),
+    ("LB", "2 Dec", "O", "UN: Israel war crimes in Lebanon", "Middle East Eye"),
+    ("IR", "30 Nov", "!", "Iran used Starlink in attacks: US", "Washington Post"),
+    ("EE", "1 Dec", "O", "Estonia shuts Russia border", "AP"),
+    ("IN", "2 Dec", "O", "Delimitation bills pass 363–166", "India Today"),
+    ("MM", "30 Nov", "R", "Bus crash kills at least 24", "RTÉ"),
+    ("PS", "1 Dec", "R", "MSF: two staff killed in strike", "America Mornings"),
+    ("PS", "2 Dec", "R", "Settlers set fire to two churches", "Catholic Review"),
+    ("UA", "2 Dec", "R", "Bus station strike kills 6, hurts 12", "NBC News"),
+    ("PG", "2 Dec", "O", "PNG rejects Bougainville split", "Kuwait Times"),
+    ("CD", "30 Nov", "O", "DR Congo halts cobalt exports", "Dallas Express"),
+    ("US", "2 Dec", "O", "Epstein files bill goes to Trump", "The Hill"),
+    ("US", "2 Dec", "R", "Storm threatens S. California", "News On AIR"),
+    ("UG", "2 Dec", "R", "Singer Jose Chameleone dies at 47", "Semafor"),
+    ("GB", "2 Dec", "R", "Michael Caine dies at 93", "BBC"),
+    ("AU", "2 Dec", "R", "England seal T20I series 3–2", "Mid-Day"),
+    ("AU", "2 Dec", "O", "GDP slows to 1.9%, misses forecast", "AFR"),
+    ("US", "2 Dec", "O", "Rubio: Russia's war may spread", "CBS News"),
+    ("ZA", "2 Dec", "R", "122 bodies found; police probe", "BBC"),
+    ("IN", "2 Dec", "R", "Gukesh faces must-win Game 8", "India Today"),
 ]
 assert len(briefs) == 37
+LABEL_FILL = {"O": TEAL, "R": INK, "!": RED}
 col_w = 330
-for i, (code, date, text, src) in enumerate(briefs):
+for i, (code, date, lab, text, src) in enumerate(briefs):
     col, row = i // 13, i % 13
     x = 14 + col * (col_w + 6)
     y = 756 + row * 15
@@ -461,6 +466,7 @@ for i, (code, date, text, src) in enumerate(briefs):
     d.text((x + 23, y + 1), date, font=font(SANS_B, 9), fill=TEAL_D)
     d.text((x + 62, y), text, font=font(SANS, 11), fill=INK)
     sw = d.textlength(src, font=font(SANS, 9))
+    d.text((x + col_w - sw - 13, y + 1), lab, font=font(SANS_B, 9), fill=LABEL_FILL[lab])
     d.text((x + col_w - sw, y + 1), src, font=font(SANS, 9), fill=GREY)
 
 # ---------- footer ----------
