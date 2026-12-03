@@ -408,54 +408,58 @@ for s, dt in checks:
     ty += 12
 
 # ---------- briefs ----------
-d.text((14, 728), "ALSO ON THURSDAY — 37 MORE STORIES", font=font(SANS_B, 15), fill=TEAL_D)
+d.text((14, 728), "ALSO ON THURSDAY — 37 MORE STORIES, EACH DATED", font=font(SANS_B, 15), fill=TEAL_D)
 d.rectangle([14, 748, 1010, 750], fill=INK)
+# Every brief carries its source publication date (UTC) beside the
+# country code, so all fifty stories on the page are dated.
 briefs = [
-    ("US", "Pentagon: Britain to lead High North", "Pollar"),
-    ("LB", "Hezbollah warns of civil strife", "The National"),
-    ("AU", "ASIO warns of copycat attack risk", "ABC"),
-    ("PH", "Duterte due at Senate trial 4 Dec", "PhilStar"),
-    ("JP", "Hypersonic glider set for Hokkaido", "Wire"),
-    ("VN", "Australian held over guns in luggage", "ABC"),
-    ("AU", "M5.3 quake shakes Mackay; no tsunami", "NewsWire"),
-    ("MX", "Tijuana floods; 200+ evacuated", "Straits Times"),
-    ("CU", "Cubans comb beaches for ship goods", "NPR"),
-    ("AR", "BHP approves $8.7bn copper project", "Moneyweb"),
-    ("US", "Court hears AR-15 ban arguments", "Fox News"),
-    ("US", "Maine Title IX ruling for trans girls", "Al Jazeera"),
-    ("KR", "Bill to raise retirement age to 65", "SBS"),
-    ("SS", "Five parties reject 2027 poll fees", "Africanews"),
-    ("CF", "Fire hurts US deportees in facility", "Reuters"),
-    ("ES", "Spain bars outdoor poultry, 1,000 towns", "Pollar"),
-    ("EU", "Car papers allowed on phones", "Wire"),
-    ("KP", "UNESCO lists taekwondo heritage", "Yonhap"),
-    ("LB", "UN: Israel war crimes in Lebanon", "Middle East Eye"),
-    ("IR", "Iran used Starlink in attacks, US says", "Washington Post"),
-    ("EE", "Estonia shuts Russia border", "AP"),
-    ("IN", "Delimitation bills pass 363–166", "India Today"),
-    ("MM", "Bus crash kills at least 24", "RTÉ"),
-    ("PS", "Two MSF staff killed in clinic strike", "America Mornings"),
-    ("PS", "Settlers set fire to two churches", "Catholic Review"),
-    ("UA", "Bus station strike kills 6, hurts 12", "NBC News"),
-    ("PG", "PNG rejects Bougainville independence", "Kuwait Times"),
-    ("CD", "DR Congo halts cobalt exports", "Dallas Express"),
-    ("US", "Epstein files bill goes to Trump", "The Hill"),
-    ("US", "Storm threatens Southern California", "News On AIR"),
-    ("UG", "Singer Jose Chameleone dies at 47", "Semafor"),
-    ("GB", "Michael Caine dies at 93", "BBC"),
-    ("AU", "England seal T20I series 3–2", "Mid-Day"),
-    ("AU", "GDP slows to 1.9%, misses forecast", "AFR"),
-    ("US", "Rubio: Russia's war may spread", "CBS News"),
-    ("ZA", "122 bodies found; police probe", "BBC"),
-    ("IN", "Gukesh faces must-win Game 8", "India Today"),
+    ("US", "3 Dec", "Pentagon: Britain to lead High North", "Pollar"),
+    ("LB", "2 Dec", "Hezbollah warns of civil strife", "The National"),
+    ("AU", "3 Dec", "ASIO warns of copycat attack risk", "ABC"),
+    ("PH", "2 Dec", "Duterte due at Senate trial 4 Dec", "PhilStar"),
+    ("JP", "3 Dec", "Hypersonic glider set for Hokkaido", "Wire"),
+    ("VN", "2 Dec", "Australian held over guns in luggage", "ABC"),
+    ("AU", "2 Dec", "M5.3 quake at Mackay; no tsunami", "NewsWire"),
+    ("MX", "2 Dec", "Tijuana floods; 200+ evacuated", "Straits Times"),
+    ("CU", "3 Dec", "Cubans comb beaches for ship goods", "NPR"),
+    ("AR", "2 Dec", "BHP approves $8.7bn copper project", "Moneyweb"),
+    ("US", "2 Dec", "Court hears AR-15 ban arguments", "Fox News"),
+    ("US", "2 Dec", "Maine Title IX ruling for trans girls", "Al Jazeera"),
+    ("KR", "2 Dec", "Bill to raise retirement age to 65", "SBS"),
+    ("SS", "3 Dec", "Five parties reject 2027 poll fees", "Africanews"),
+    ("CF", "2 Dec", "Fire hurts US deportees in facility", "Reuters"),
+    ("ES", "3 Dec", "Spain bars outdoor poultry, 1,000 towns", "Pollar"),
+    ("EU", "3 Dec", "Car papers allowed on phones", "Wire"),
+    ("KP", "3 Dec", "UNESCO lists taekwondo heritage", "Yonhap"),
+    ("LB", "2 Dec", "UN: Israel war crimes in Lebanon", "Middle East Eye"),
+    ("IR", "30 Nov", "Iran used Starlink in attacks: US", "Washington Post"),
+    ("EE", "1 Dec", "Estonia shuts Russia border", "AP"),
+    ("IN", "2 Dec", "Delimitation bills pass 363–166", "India Today"),
+    ("MM", "30 Nov", "Bus crash kills at least 24", "RTÉ"),
+    ("PS", "1 Dec", "MSF: two staff killed in strike", "America Mornings"),
+    ("PS", "2 Dec", "Settlers set fire to two churches", "Catholic Review"),
+    ("UA", "2 Dec", "Bus station strike kills 6, hurts 12", "NBC News"),
+    ("PG", "2 Dec", "PNG rejects Bougainville split", "Kuwait Times"),
+    ("CD", "30 Nov", "DR Congo halts cobalt exports", "Dallas Express"),
+    ("US", "2 Dec", "Epstein files bill goes to Trump", "The Hill"),
+    ("US", "2 Dec", "Storm threatens Southern California", "News On AIR"),
+    ("UG", "2 Dec", "Singer Jose Chameleone dies at 47", "Semafor"),
+    ("GB", "2 Dec", "Michael Caine dies at 93", "BBC"),
+    ("AU", "2 Dec", "England seal T20I series 3–2", "Mid-Day"),
+    ("AU", "2 Dec", "GDP slows to 1.9%, misses forecast", "AFR"),
+    ("US", "2 Dec", "Rubio: Russia's war may spread", "CBS News"),
+    ("ZA", "2 Dec", "122 bodies found; police probe", "BBC"),
+    ("IN", "2 Dec", "Gukesh faces must-win Game 8", "India Today"),
 ]
+assert len(briefs) == 37
 col_w = 330
-for i, (code, text, src) in enumerate(briefs):
+for i, (code, date, text, src) in enumerate(briefs):
     col, row = i // 13, i % 13
     x = 14 + col * (col_w + 6)
     y = 756 + row * 15
     d.text((x, y), code, font=font(SANS_B, 11), fill=RED)
-    d.text((x + 24, y), text, font=font(SANS, 11), fill=INK)
+    d.text((x + 23, y + 1), date, font=font(SANS_B, 9), fill=TEAL_D)
+    d.text((x + 62, y), text, font=font(SANS, 11), fill=INK)
     sw = d.textlength(src, font=font(SANS, 9))
     d.text((x + col_w - sw, y + 1), src, font=font(SANS, 9), fill=GREY)
 
