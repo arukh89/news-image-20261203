@@ -101,33 +101,56 @@ def pic_drones(x, y, w, h):
 
 
 def pic_train(x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(30, 52, 66))
-    d.rectangle([x, y + h * 0.78, x + w, y + h], fill=(52, 60, 76))
-    d.line([x + 6, y + h * 0.84, x + w - 6, y + h * 0.84], fill=(200, 200, 200), width=2)
-    tx, ty = x + w * 0.18, y + h * 0.34
-    d.rectangle([tx, ty, tx + w * 0.62, ty + h * 0.42], fill=(46, 140, 90))
-    d.polygon([(tx + w * 0.62, ty + h * 0.10), (tx + w * 0.72, ty + h * 0.42), (tx + w * 0.62, ty + h * 0.42)], fill=(46, 140, 90))
-    for i in range(5):
-        d.rectangle([tx + 8 + i * w * 0.115, ty + 6, tx + 8 + i * w * 0.115 + w * 0.08, ty + h * 0.22], fill=(240, 238, 230))
+    # Night platform: a green state train pulling away under a signal gantry.
+    d.rectangle([x, y, x + w, y + h], fill=(26, 34, 52))
+    for sx in (0.12, 0.30, 0.48, 0.66, 0.84):
+        d.ellipse([x + w * sx, y + h * 0.10, x + w * sx + 3, y + h * 0.10 + 3], fill=(220, 228, 240))
+    ground = y + h * 0.80
+    d.rectangle([x, ground, x + w, y + h], fill=(44, 50, 64))
+    for i in range(9):
+        tie = x + 8 + i * (w - 16) / 8
+        d.line([tie, ground + 6, tie - 4, y + h - 4], fill=(120, 128, 140), width=2)
+    d.line([x + 4, ground + 4, x + w - 4, ground + 4], fill=(205, 212, 220), width=2)
+    body_x, body_y = x + w * 0.10, y + h * 0.36
+    body_w, body_h = w * 0.66, h * 0.40
+    d.rounded_rectangle([body_x, body_y, body_x + body_w, body_y + body_h], radius=6, fill=(38, 122, 80))
+    d.polygon([(body_x + body_w, body_y + body_h * 0.25),
+               (body_x + body_w + w * 0.09, body_y + body_h),
+               (body_x + body_w, body_y + body_h)], fill=(38, 122, 80))
+    d.rectangle([body_x, body_y + body_h * 0.62, body_x + body_w, body_y + body_h * 0.74], fill=(240, 238, 230))
+    for i in range(6):
+        wx = body_x + 8 + i * (body_w - 16) / 6
+        d.rounded_rectangle([wx, body_y + 6, wx + (body_w - 16) / 6 - 5, body_y + body_h * 0.42],
+                            radius=2, fill=(255, 224, 150))
     for i in range(4):
-        cx = tx + w * (0.10 + i * 0.17)
-        d.ellipse([cx - 5, ty + h * 0.42, cx + 5, ty + h * 0.42 + 10], fill=(24, 26, 31))
-    d.rectangle([x + w * 0.06, y + h * 0.12, x + w * 0.06 + 16, y + h * 0.30], fill=(220, 80, 60))
+        cx = body_x + body_w * (0.14 + i * 0.24)
+        d.ellipse([cx - 6, body_y + body_h - 2, cx + 6, body_y + body_h + 10], fill=(18, 20, 26))
+    mast = x + w * 0.88
+    d.line([mast, y + h * 0.14, mast, ground], fill=(200, 206, 214), width=3)
+    d.line([mast - 12, y + h * 0.14, mast + 12, y + h * 0.14], fill=(200, 206, 214), width=3)
+    d.ellipse([mast - 4, y + h * 0.20, mast + 4, y + h * 0.20 + 8], fill=(70, 200, 110))
 
 
 def pic_thermo(x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(52, 40, 58))
-    cx = x + w * 0.38
-    d.rectangle([cx - 7, y + h * 0.14, cx + 7, y + h * 0.72], outline=(240, 240, 240), width=3)
-    d.rectangle([cx - 4, y + h * 0.30, cx + 4, y + h * 0.72], fill=(232, 84, 40))
-    d.ellipse([cx - 13, y + h * 0.66, cx + 13, y + h * 0.66 + 26], fill=(232, 84, 40))
-    for i in range(4):
-        ty = y + h * (0.20 + i * 0.14)
-        d.line([cx + 12, ty, cx + 26, ty], fill=(240, 240, 240), width=2)
-    gx, gy = x + w * 0.72, y + h * 0.44
-    d.ellipse([gx - 20, gy - 20, gx + 20, gy + 20], fill=(90, 160, 220))
-    d.arc([gx - 20, gy - 20, gx + 20, gy + 20], 40, 160, fill=(46, 140, 90), width=5)
-    d.arc([gx - 20, gy - 20, gx + 20, gy + 20], 210, 300, fill=(46, 140, 90), width=5)
+    # A warming gauge: mercury past the 2-degree mark beside a banded globe.
+    d.rectangle([x, y, x + w, y + h], fill=(58, 36, 44))
+    cx = x + w * 0.30
+    top, bulb_y = y + h * 0.10, y + h * 0.70
+    d.rounded_rectangle([cx - 8, top, cx + 8, bulb_y + 8], radius=8, outline=(242, 240, 236), width=3)
+    d.rectangle([cx - 4, y + h * 0.26, cx + 4, bulb_y + 4], fill=(238, 92, 44))
+    d.ellipse([cx - 14, bulb_y, cx + 14, bulb_y + 28], fill=(238, 92, 44))
+    for i, frac in enumerate((0.20, 0.34, 0.48, 0.62)):
+        ty = y + h * frac
+        d.line([cx + 13, ty, cx + (26 if i == 1 else 20), ty], fill=(242, 240, 236), width=2)
+    d.line([cx - 16, y + h * 0.34, cx + 16, y + h * 0.34], fill=(250, 205, 80), width=2)
+    gx, gy, gr = x + w * 0.70, y + h * 0.48, min(24, h * 0.38)
+    d.ellipse([gx - gr, gy - gr, gx + gr, gy + gr], fill=(96, 166, 222))
+    for lat_frac, col in ((-0.55, (238, 92, 44)), (-0.18, (250, 170, 70)),
+                          (0.18, (250, 205, 80)), (0.55, (120, 190, 120))):
+        yy = gy + gr * lat_frac
+        half = gr * math.sqrt(max(0.0, 1 - lat_frac * lat_frac))
+        d.line([gx - half, yy, gx + half, yy], fill=col, width=3)
+    d.ellipse([gx - gr, gy - gr, gx + gr, gy + gr], outline=(242, 240, 236), width=2)
 
 
 def pic_parliament(x, y, w, h):
@@ -337,6 +360,22 @@ for n, (lon, lat) in pins.items():
     px, py = proj(lon, lat)
     pin(px, py, n, r=9)
 d.text((mx + 6, my + 5), "Pins match the pictured stories; 3 is the planet, 11 is in space", font=font(SANS, 11), fill=GREY)
+
+# Region tally for the whole page: twelve regions, fifty stories.
+REGIONS = [
+    ("Europe", 6), ("Middle East", 7), ("Africa", 6), ("East Asia", 5),
+    ("South Asia", 3), ("Southeast Asia", 4), ("North America", 7),
+    ("Latin America", 4), ("Oceania", 5), ("Arctic", 1), ("Space", 1),
+    ("World", 1),
+]
+assert sum(n for _, n in REGIONS) == 50
+legend_y = my + mh - 30
+d.rectangle([mx + 4, legend_y - 4, mx + mw - 4, my + mh - 4], fill=(247, 243, 234))
+half = (len(REGIONS) + 1) // 2
+for row in range(2):
+    chunk = REGIONS[row * half:(row + 1) * half]
+    line = "  ·  ".join(f"{name} {n}" for name, n in chunk)
+    d.text((mx + 8, legend_y + row * 13), line, font=font(SANS, 10), fill=(52, 56, 64))
 
 tx = 574
 d.rectangle([tx, 572, 1010, 644], fill=CARD_BG, outline=INK, width=1)
